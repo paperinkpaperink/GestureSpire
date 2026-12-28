@@ -1,0 +1,18 @@
+# build outputs
+.godot/
+bin/
+obj/
+tools/**/bin/
+tools/**/obj/
+*.pdb
+
+# local / uploader / workshop workspace
+workshop/
+mod-uploader.log
+*.plain.png
+*.zip
+
+# IDE
+.vs/
+.idea/
+*.user

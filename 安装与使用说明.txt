@@ -1,0 +1,34 @@
+GestureSpire v1.0.0 安装与使用说明
+（可直接用记事本修改）
+
+一、安装
+1. 完全退出《杀戮尖塔2》。
+2. 找到游戏的 mods 文件夹：
+   - 在 Steam 库中右键《Slay the Spire 2》→ 管理 → 浏览本地文件，打开游戏根目录；
+   - 进入其中的 mods 文件夹（没有就新建一个）。
+3. 把本压缩包里的整个 GestureSpire 文件夹复制到 mods 文件夹内，最终结构应为：
+   ...\Slay the Spire 2\mods\GestureSpire\GestureSpire.json
+   ...\Slay the Spire 2\mods\GestureSpire\GestureSpire.dll
+   ...\Slay the Spire 2\mods\GestureSpire\WinRT.Runtime.dll
+   ...\Slay the Spire 2\mods\GestureSpire\Microsoft.Windows.SDK.NET.dll
+   ...\Slay the Spire 2\mods\GestureSpire\models\palm_detection.onnx
+   ...\Slay the Spire 2\mods\GestureSpire\models\hand_landmark.onnx
+4. 启动游戏。进入主菜单后左上角会出现「手势识别：开 / 关」和「设置 (F7)」两个按钮，摄像头就绪后会自动进入手势模式。
+5. 首次运行时 Windows 可能询问摄像头权限，请选择允许。
+
+二、升级 / 卸载
+· 升级：退出游戏，用新版本的 GestureSpire 文件夹覆盖旧文件夹即可（个人设置保存在游戏的 mod 数据目录里，不会被覆盖）。
+· 卸载：退出游戏，删除 mods\GestureSpire 文件夹即可。
+
+三、使用
+· 左上角两个按钮：切换手势模式、打开设置面板（也可按 F7）。
+· F8 = 进入手势模式，F9 = 退出手势模式。
+· 画面 HUD 只有选中目标外的彩色焦点框和左上角两个按钮，没有其他文字。
+  焦点框颜色：绿 = 食指指向，金 = 剪刀确定，蓝 = 交叉取消，紫 = 思考中，橙 = 张开手掌可执行（带圆形进度弧），红 = 未识别，白 = 其他。
+· 详细手势说明见「简介.txt」。
+
+四、常见问题
+· 摄像头只有 15 帧？房间光线较暗时摄像头会自动降到 15 帧；开灯或让摄像头朝向更亮处可到 30 帧，识别更跟手。
+· 某个手势不灵 / 容易误触？按 F7 打开设置，适当调短或调长对应手势的确认时间。
+· 手势模式里普通鼠标不见了？手势模式使用游戏自带的焦点选择；动一下实体鼠标或按 F9 即可切回鼠标模式。
+· 配置文件位置：%APPDATA%\SlayTheSpire2\default\1\mod_data\gesturespire-*\data\settings.json

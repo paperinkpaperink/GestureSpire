@@ -1,0 +1,13 @@
+GestureSpire 使用的第三方组件与模型
+
+1. 手部检测与关键点模型
+   - models/palm_detection.onnx（palm_detection_mediapipe_2023feb）
+   - models/hand_landmark.onnx（handpose_estimation_mediapipe_2023feb）
+   来源：OpenCV Zoo（https://github.com/opencv/opencv_zoo），模型出自 Google MediaPipe Hands，Apache License 2.0。
+
+2. WinRT 运行库（Windows 系统 API 投影）
+   - WinRT.Runtime.dll（CsWinRT，MIT License）
+   - Microsoft.Windows.SDK.NET.dll（Microsoft Windows SDK projections for .NET，MIT License）
+   用途：调用 Windows 自带的摄像头（MediaCapture）与 Windows ML（Windows.AI.MachineLearning）在本机完成推理。
+
+3. 游戏内其余依赖（0Harmony、Godot、sts2 程序集）由游戏本体提供，不随本模组分发。
