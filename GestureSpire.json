@@ -3,7 +3,7 @@
   "name": "GestureSpire",
   "author": "steven",
   "description": "用摄像头手势控制《杀戮尖塔2》：食指指向移动选择、剪刀确定、交叉手指取消、握拳或捏合思考暂停、张开手掌结束回合/前进/跳过奖励。所有识别均在本机 C# 内完成，不联网。",
-  "version": "v1.0.0",
+  "version": "v1.0.1",
   "min_game_version": "0.115.0",
   "has_pck": false,
   "has_dll": true,

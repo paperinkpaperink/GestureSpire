@@ -1,4 +1,4 @@
-GestureSpire v1.0.0 安装与使用说明
+GestureSpire v1.0.1 安装与使用说明
 （可直接用记事本修改）
 
 一、安装
@@ -32,3 +32,7 @@ GestureSpire v1.0.0 安装与使用说明
 · 某个手势不灵 / 容易误触？按 F7 打开设置，适当调短或调长对应手势的确认时间。
 · 手势模式里普通鼠标不见了？手势模式使用游戏自带的焦点选择；动一下实体鼠标或按 F9 即可切回鼠标模式。
 · 配置文件位置：%APPDATA%\SlayTheSpire2\default\1\mod_data\gesturespire-*\data\settings.json
+
+五、更新日志
+· v1.0.1：修复通过 Mod Launch Manager 等延迟加载工具启动游戏时模组不生效的问题（正常启动/直接启动均可用）
+· v1.0.0：首个公开版本

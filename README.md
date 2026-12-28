@@ -62,6 +62,11 @@ dotnet build GestureSpire.csproj -c Release
 
 本模组的摄像头采集与模型推理使用 Windows 自带的 WinRT API（`Windows.Media.Capture`、`Windows.AI.MachineLearning`），需要附带 `WinRT.Runtime.dll` 与 `Microsoft.Windows.SDK.NET.dll`，其中包含原生互操作，不符合 Mega Crit 创意工坊规则第 1 / 4 条（禁止调用原生代码、DLL 必须可读），因此工坊扫描器拒绝上架。而 Godot 自带的 `CameraServer` 在 Windows 上尚未实现，纯 C# / GDScript 无法在规则内读取摄像头，所以本模组以站外方式发布。
 
+## 更新日志
+
+- **v1.0.1**：修复通过 Mod Launch Manager 等延迟加载工具启动游戏时模组不生效的问题（运行时节点现在会在模组初始化时立即挂载，不再只依赖 `NGame._Ready`）。
+- **v1.0.0**：首个公开版本。
+
 ## 第三方组件与许可
 
 - `models/palm_detection.onnx`、`models/hand_landmark.onnx`：来自 OpenCV Zoo，模型出自 Google MediaPipe Hands，Apache License 2.0。
