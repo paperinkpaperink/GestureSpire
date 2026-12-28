@@ -987,50 +987,84 @@ internal sealed partial class GestureRuntimeNode : Node
         }
     }
 
+    private static readonly System.Reflection.FieldInfo? ConfirmButtonHotkeysField =
+        AccessTools.Field(typeof(NConfirmButton), "_hotkeys");
+
     /// <summary>
     /// Scissors = the game's "confirm" gesture. On screens that show an enabled confirm button (NConfirmButton:
-    /// deck upgrade / card removal / transform / enchant / card select previews, hand select-mode confirm, ...)
-    /// which only listens to the game's ui_confirm hotkey, pressing it also confirms while the focus is elsewhere
-    /// (e.g. on a card in the grid). When the confirm button itself holds the focus, the normal ui_select tap
-    /// activates it. Everywhere else the action is the plain ui_select.
+    /// character select embark, deck upgrade / card removal / transform / enchant / card select previews, hand
+    /// select-mode confirm, ...) while the focus is elsewhere (e.g. on a card or character in the grid), pressing
+    /// scissors activates that confirm button: the focus is moved onto it and the normal select tap presses it.
+    /// This works regardless of which hotkey the screen assigned to the button (most use ui_confirm, the character
+    /// select embark button uses ui_select). If the focus cannot be moved, the button's own hotkey is fired instead.
+    /// When the confirm button already holds the focus, the action is the plain ui_select. Everywhere else the
+    /// action is the plain ui_select too.
     /// </summary>
     private void EnqueueSelectAction()
     {
-        if (HasEnabledConfirmButtonOutsideFocus())
+        var confirm = FindEnabledConfirmButtonOutsideFocus();
+        if (confirm != null)
         {
-            _injector.Enqueue(MegaInput.confirm);
-            Log.Info("[GestureSpire] select -> confirm hotkey (enabled confirm button on screen)");
+            if (confirm.IsVisibleInTree() && confirm.FocusMode != Control.FocusModeEnum.None)
+            {
+                confirm.GrabFocus();
+                if (confirm.HasFocus())
+                {
+                    _injector.Enqueue(MegaInput.select);
+                    Log.Info("[GestureSpire] select -> press enabled confirm button (focus moved onto it)");
+                    return;
+                }
+            }
+            string hotkey = GetConfirmButtonHotkey(confirm);
+            _injector.Enqueue(hotkey == "ui_select" ? MegaInput.select : MegaInput.confirm);
+            Log.Info($"[GestureSpire] select -> confirm hotkey ({hotkey})");
             return;
         }
         _injector.Enqueue(MegaInput.select);
     }
 
-    private bool HasEnabledConfirmButtonOutsideFocus()
+    private static string GetConfirmButtonHotkey(NConfirmButton confirm)
+    {
+        try
+        {
+            if (ConfirmButtonHotkeysField?.GetValue(confirm) is string[] hotkeys && hotkeys.Length > 0 && !string.IsNullOrEmpty(hotkeys[0]))
+            {
+                return hotkeys[0];
+            }
+        }
+        catch
+        {
+            // Fall through to the default NConfirmButton hotkey.
+        }
+        return "ui_confirm";
+    }
+
+    private NConfirmButton? FindEnabledConfirmButtonOutsideFocus()
     {
         try
         {
             var screen = ActiveScreenContext.Instance.GetCurrentScreen();
             if (screen is not Node node)
             {
-                return false;
+                return null;
             }
             int visited = 0;
             var confirm = FindEnabledConfirmButton(node, 0, ref visited);
             if (confirm == null)
             {
-                return false;
+                return null;
             }
             var vp = GetViewport();
             var focus = vp?.GuiGetFocusOwner();
             if (focus != null && IsInstanceValid(focus) && (focus == confirm || confirm.IsAncestorOf(focus)))
             {
-                return false;
+                return null;
             }
-            return true;
+            return confirm;
         }
         catch
         {
-            return false;
+            return null;
         }
     }
 

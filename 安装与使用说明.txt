@@ -1,4 +1,4 @@
-GestureSpire v1.0.1 安装与使用说明
+GestureSpire v1.0.2 安装与使用说明
 （可直接用记事本修改）
 
 一、安装
@@ -34,5 +34,6 @@ GestureSpire v1.0.1 安装与使用说明
 · 配置文件位置：%APPDATA%\SlayTheSpire2\default\1\mod_data\gesturespire-*\data\settings.json
 
 五、更新日志
+· v1.0.2：修复选角色界面「启程 / 确定」无法用剪刀触发的问题（选好角色后再比一次剪刀即启程）
 · v1.0.1：修复通过 Mod Launch Manager 等延迟加载工具启动游戏时模组不生效的问题（正常启动/直接启动均可用）
 · v1.0.0：首个公开版本
